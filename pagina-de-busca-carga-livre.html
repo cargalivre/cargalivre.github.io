@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Plataforma para seu eletroposto cobrar no Pix — 5%, sem implantação e sem mensalidade</title>
-    <meta name="description" content="Carga Livre: plataforma para eletroposto e app para cobrar recarga de carro elétrico no Pix e no cartão. 5% por sessão, R$ 0 de implantação, R$ 0 de mensalidade. O dinheiro cai direto na conta do dono do carregador." />
+    <meta name="description" content="Carga Livre: plataforma para eletroposto e app para cobrar recarga de carro elétrico no Pix e no cartão. 5% por sessão, R$ 0 de implantação, R$ 0 de mensalidade. Para quem vai montar um eletroposto, trocar de operadora, cobrar recarga em condomínio, hotel, estacionamento ou gerir frota elétrica. O dinheiro cai direto na conta do dono do carregador." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -211,6 +211,29 @@
         padding: 14px 16px; font-weight: 600; font-size: 0.97rem;
       }
       .condo li span { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.9rem; margin-top: 2px; }
+
+      /* ---------- Intent sections (ampliação) ---------- */
+      .intent-grid { display: grid; gap: 14px; }
+      @media (min-width: 820px) { .intent-grid { grid-template-columns: repeat(3, 1fr); } }
+      .intent-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      }
+      .intent-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .intent-card p { margin: 0; color: var(--ink-2); font-size: 0.96rem; }
+      .intent-card .price-line { font-size: 1.35rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; line-height: 1.15; }
+      .section-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+      .btn-wa-inline { background: var(--wa); color: #fff; }
+      .btn-wa-inline:hover { background: var(--wa-strong); }
+      .btn-calc { background: transparent; color: var(--accent); border-color: var(--accent); }
+      .btn-calc:hover { background: var(--accent-soft); }
+      .frota {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+        box-shadow: var(--shadow);
+      }
+      .frota ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+      @media (min-width: 820px) { .frota ul { grid-template-columns: repeat(3, 1fr); } }
+      .frota li { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; font-weight: 600; font-size: 0.96rem; }
+      .frota li span { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.9rem; margin-top: 2px; }
 
       /* ---------- FAQ ---------- */
       .faq details {
@@ -420,6 +443,37 @@
         </div>
       </section>
 
+      <!-- ============ MONTAR ELETROPOSTO ============ -->
+      <section id="montar-eletroposto">
+        <h2>Vai montar um eletroposto? Comece pelo software de cobrança</h2>
+        <p class="sub">
+          Quem pesquisa como montar um eletroposto, quanto custa montar um eletroposto ou se franquia de eletroposto vale a pena
+          costuma descobrir o mesmo: o carregador é só metade do negócio. Sem um software para eletroposto que cobre,
+          libere a recarga e organize os recebimentos, o ponto não vende. É justamente esse item que a Carga Livre zera no começo.
+        </p>
+        <div class="intent-grid">
+          <div class="intent-card">
+            <div class="price-line">R$ 500 a R$ 5.000/mês</div>
+            <h3>Quanto o software costuma custar</h3>
+            <p>Em fornecedores de software de gestão de eletropostos, é comum encontrar mensalidade de R$ 500 a R$ 5.000 ou implantação de R$ 5 mil a R$ 15 mil — antes da primeira recarga vendida. Na Carga Livre, o software de cobrança é R$ 0 de implantação e R$ 0 de mensalidade: você paga só 5% por sessão realizada.</p>
+          </div>
+          <div class="intent-card">
+            <div class="price-line">Sem franquia</div>
+            <h3>Você não precisa de franquia para operar</h3>
+            <p>A cobrança de recarga de carro elétrico é livre no Brasil: quem define o preço do kWh é o dono do ponto, não uma rede. Com a sua própria plataforma e a sua marca, você opera o seu eletroposto sem taxa de franquia, sem royalties sobre o faturamento e sem seguir regra de rede.</p>
+          </div>
+          <div class="intent-card">
+            <div class="price-line">~R$ 4 mil/mês</div>
+            <h3>Quanto fatura um eletroposto?</h3>
+            <p>Depende do ponto, do fluxo e do preço que você define. Como referência, um carregador rápido médio gira em torno de R$ 4 mil/mês, segundo o Anuário VoltBras — pontos bem localizados faturam bem mais, e pontos novos, menos. Por isso a calculadora desta página trabalha com o faturamento que você mesmo informa, e não com uma média prometida.</p>
+          </div>
+        </div>
+        <div class="section-cta">
+          <a class="btn btn-calc" href="#calculadora">Simular meu faturamento na calculadora</a>
+          <a class="btn btn-wa-inline" href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Estou%20montando%20um%20eletroposto%20e%20quero%20conhecer%20a%20plataforma%20Carga%20Livre%20(sem%20implanta%C3%A7%C3%A3o%20e%20sem%20mensalidade)." target="_blank" rel="noopener">Falar no WhatsApp sobre meu eletroposto</a>
+        </div>
+      </section>
+
       <!-- ============ CONDOMÍNIOS ============ -->
       <section id="condominios">
         <div class="condo">
@@ -439,6 +493,52 @@
         </div>
       </section>
 
+      <!-- ============ HOTÉIS, ESTACIONAMENTOS, SHOPPINGS E POSTOS ============ -->
+      <section id="estabelecimentos">
+        <h2>Para hotéis, estacionamentos, shoppings e postos: cobre a recarga sem ocupar sua equipe</h2>
+        <p class="sub">
+          Se o seu negócio já tem a vaga, o carregador vira receita — não favor. Quem procura carregador de carro elétrico para hotel,
+          eletroposto em estacionamento ou como cobrar recarga no próprio estabelecimento esbarra sempre no mesmo problema:
+          como cobrar sem complicar a operação. Com a Carga Livre, a cobrança acontece no celular de quem carrega.
+        </p>
+        <div class="intent-grid">
+          <div class="intent-card">
+            <h3>Hóspede paga no Pix, direto no celular</h3>
+            <p>O hóspede lê o QR do carregador, paga no Pix ou no cartão e a recarga começa. Nada é lançado na conta do quarto e ninguém precisa ir à recepção autorizar ou cobrar depois.</p>
+          </div>
+          <div class="intent-card">
+            <h3>Cliente do estacionamento, shopping ou posto paga na hora</h3>
+            <p>Quem estacionou, fez compras ou abasteceu carrega e paga pela própria conta, no ato — sem funcionário no balcão intermediando pagamento e sem fiado.</p>
+          </div>
+          <div class="intent-card">
+            <h3>Seu local define o preço e acompanha tudo</h3>
+            <p>Você define o preço da recarga, acompanha sessões, kWh e recebimentos no painel ao vivo e o dinheiro cai direto na conta do seu estabelecimento, com split automático.</p>
+          </div>
+        </div>
+        <div class="section-cta">
+          <a class="btn btn-wa-inline" href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Tenho%20um%20estabelecimento%20(hotel%2F%20estacionamento%2F%20shopping%2F%20posto)%20e%20quero%20cobrar%20recarga%20de%20carro%20el%C3%A9trico%20com%20a%20Carga%20Livre." target="_blank" rel="noopener">Falar no WhatsApp sobre meu estabelecimento</a>
+        </div>
+      </section>
+
+      <!-- ============ FROTAS E EMPRESAS ============ -->
+      <section id="frotas">
+        <h2>Frotas e empresas: gestão de recarga por motorista e por veículo</h2>
+        <p class="sub">
+          Para quem busca recarga de frota elétrica com gestão ou um aplicativo de recarga para frota da empresa,
+          o problema não é só carregar — é saber quem carregou, quanto e onde. A Carga Livre organiza isso por motorista e por veículo.
+        </p>
+        <div class="frota">
+          <ul>
+            <li>Controle por motorista e veículo <span>Cada recarga fica registrada com quem fez e em qual veículo, sem caderno nem planilha paralela.</span></li>
+            <li>Relatório por período <span>Consumo em kWh, sessões e valores por motorista, veículo ou período — pronto para o financeiro conferir.</span></li>
+            <li>Preço definido pela empresa <span>Sua empresa define o preço da recarga e as regras de uso dos carregadores internos.</span></li>
+          </ul>
+          <div class="section-cta">
+            <a class="btn btn-wa-inline" href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Quero%20gest%C3%A3o%20de%20recarga%20para%20a%20frota%20da%20minha%20empresa%20com%20a%20Carga%20Livre." target="_blank" rel="noopener">Falar no WhatsApp sobre minha frota</a>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ FAQ ============ -->
       <section id="faq">
         <h2>Perguntas frequentes</h2>
@@ -447,6 +547,10 @@
           <details>
             <summary>Preciso trocar meu carregador?</summary>
             <p>Não. A Carga Livre funciona com o carregador que você já tem, desde que ele seja compatível com o protocolo OCPP 1.6J — o padrão da maioria dos carregadores comerciais. Antes de começar, confirmamos a compatibilidade do seu equipamento sem custo.</p>
+          </details>
+          <details>
+            <summary>Já tenho operadora. Posso trocar sem trocar o carregador?</summary>
+            <p>Pode. Trocar de operadora de eletroposto não exige trocar o equipamento: se o seu carregador é OCPP 1.6J, migrar a plataforma de recarga é apontar o carregador para a nova plataforma, sem trocar hardware e sem obra. Na Carga Livre você paga 5% por sessão, contra os ~10% comuns cobrados por operadoras de mercado — use a calculadora no topo da página para ver a diferença com o seu faturamento.</p>
           </details>
           <details>
             <summary>Quanto custa para começar?</summary>
@@ -463,6 +567,10 @@
           <details>
             <summary>Serve para estacionamento e hotel com poucos carregadores?</summary>
             <p>Serve. Como não há implantação nem mensalidade, mesmo 1 ou 2 carregadores já fazem sentido: você só paga o percentual quando vende recarga. O modelo foi pensado para redes pequenas e médias, hotéis, shoppings, estacionamentos e condomínios.</p>
+          </details>
+          <details>
+            <summary>Qual a diferença para uma franquia de eletroposto?</summary>
+            <p>Na franquia de eletroposto, você paga taxa de franquia e royalties sobre o faturamento e opera sob as regras e a marca da rede. Com uma plataforma própria como a Carga Livre, não há taxa de franquia nem royalties: o ponto é seu, a marca é a sua e quem define o preço da recarga é você — a plataforma cobra apenas 5% por sessão, sem implantação e sem mensalidade.</p>
           </details>
           <details>
             <summary>E se eu quiser zero % para sempre?</summary>
