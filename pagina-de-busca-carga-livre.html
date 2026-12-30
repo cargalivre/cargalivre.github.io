@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Plataforma para seu eletroposto cobrar no Pix — 5%, sem implantação e sem mensalidade</title>
+    <meta name="description" content="Carga Livre: plataforma para eletroposto e app para cobrar recarga de carro elétrico no Pix e no cartão. 5% por sessão, R$ 0 de implantação, R$ 0 de mensalidade. O dinheiro cai direto na conta do dono do carregador." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f6f4;
+        --surface: #ffffff;
+        --surface-2: #e9efe9;
+        --ink: #10160f;
+        --ink-2: #46524a;
+        --line: #d5ded4;
+        --accent: #0e7a3d;
+        --accent-strong: #0a5c2e;
+        --accent-soft: #dff3e4;
+        --wa: #1faa55;
+        --wa-strong: #178a44;
+        --warn-bg: #fdf3e3;
+        --warn-line: #ecd9ae;
+        --warn-ink: #6b5312;
+        --hero-bg: #0c130d;
+        --hero-ink: #eef5ee;
+        --hero-ink-2: #a9bda9;
+        --hero-line: #263426;
+        --hero-accent: #3ddc78;
+        --shadow: 0 10px 30px rgba(16, 22, 15, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c110c;
+          --surface: #141a14;
+          --surface-2: #1a221a;
+          --ink: #edf3ec;
+          --ink-2: #a7b6a6;
+          --line: #2a352a;
+          --accent: #3ddc78;
+          --accent-strong: #5fe892;
+          --accent-soft: #173324;
+          --warn-bg: #2b2413;
+          --warn-line: #57491f;
+          --warn-ink: #ecd9ae;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        padding: 56px 0 48px;
+        border-bottom: 4px solid var(--hero-accent);
+      }
+      .hero .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem;
+        margin-bottom: 34px;
+      }
+      .hero .brand .bolt {
+        width: 34px; height: 34px; border-radius: 9px;
+        background: var(--hero-accent); color: #0c130d;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 1.15rem; font-weight: 900;
+      }
+      .hero h1 {
+        font-size: clamp(1.9rem, 5.4vw, 3.1rem);
+        line-height: 1.08; font-weight: 900; letter-spacing: -0.01em;
+        margin: 0 0 18px; max-width: 20ch;
+      }
+      .hero h1 .hl { color: var(--hero-accent); }
+      .hero p.lead {
+        font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+        color: var(--hero-ink-2); max-width: 58ch; margin: 0 0 30px;
+      }
+      .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+        min-height: 3rem;
+      }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-strong); }
+      .btn-ghost { background: transparent; color: var(--hero-ink); border-color: var(--hero-line); }
+      .btn-ghost:hover { border-color: var(--hero-accent); color: var(--hero-accent); }
+      .hero .stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        max-width: 640px;
+      }
+      .hero .stat {
+        border: 1px solid var(--hero-line); border-radius: 12px; padding: 14px 16px;
+      }
+      .hero .stat .v { font-size: 1.5rem; font-weight: 900; color: var(--hero-accent); line-height: 1.1; }
+      .hero .stat .l { font-size: 0.85rem; color: var(--hero-ink-2); margin-top: 3px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 54px 0 10px; }
+      h2 {
+        font-size: clamp(1.45rem, 3.6vw, 2rem); font-weight: 800;
+        line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em;
+      }
+      .sub { color: var(--ink-2); max-width: 62ch; margin: 0 0 28px; font-size: 1.02rem; }
+
+      /* ---------- Calculator ---------- */
+      .calc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 26px; display: grid; gap: 26px;
+      }
+      @media (min-width: 820px) { .calc { grid-template-columns: 1fr 1.25fr; } }
+      .calc label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+      .calc .field { margin-bottom: 20px; }
+      .calc input[type="number"] {
+        width: 100%; padding: 12px 14px; font-size: 1.15rem; font-weight: 600;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--bg); color: var(--ink);
+      }
+      .calc input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.25rem; }
+      .calc .pct-row { display: flex; align-items: baseline; gap: 10px; }
+      .calc .pct-row input[type="range"] { flex: 1; min-width: 0; }
+      .calc .pct-big { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+      .calc .hint { font-size: 0.85rem; color: var(--ink-2); margin-top: 6px; }
+      .calc table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+      .calc th, .calc td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+      .calc th:first-child, .calc td:first-child { text-align: left; }
+      .calc thead th { font-size: 0.82rem; color: var(--ink-2); font-weight: 700; }
+      .calc td.num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; white-space: nowrap; }
+      .calc tr.save td { border-bottom: none; font-weight: 800; }
+      .calc tr.save td.num { color: var(--accent); font-size: 1.08rem; }
+      .calc .save-banner {
+        margin-top: 16px; background: var(--accent-soft); border-radius: 12px;
+        padding: 14px 16px; font-weight: 700;
+      }
+      .calc .save-banner .big { font-size: 1.35rem; font-weight: 900; color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .calc .save-banner .big { color: var(--accent); } }
+      .fineprint { font-size: 0.85rem; color: var(--ink-2); margin-top: 14px; }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; gap: 14px; }
+      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      }
+      .step .n {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: var(--accent); color: #fff; font-weight: 900; font-size: 1.15rem;
+        display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+      }
+      @media (prefers-color-scheme: dark) { .step .n { color: #0c130d; } }
+      .step h3 { margin: 0 0 8px; font-size: 1.08rem; }
+      .step p { margin: 0; color: var(--ink-2); font-size: 0.96rem; }
+
+      /* ---------- Compare ---------- */
+      .compare { display: grid; gap: 14px; }
+      @media (min-width: 820px) { .compare { grid-template-columns: repeat(3, 1fr); } }
+      .plan {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+        display: flex; flex-direction: column;
+      }
+      .plan.featured { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+      .plan .tag {
+        align-self: flex-start; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
+        text-transform: uppercase; background: var(--accent); color: #fff;
+        padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      }
+      @media (prefers-color-scheme: dark) { .plan .tag { color: #0c130d; } }
+      .plan h3 { margin: 0 0 4px; font-size: 1.12rem; }
+      .plan .price { font-size: 2rem; font-weight: 900; margin: 8px 0 2px; line-height: 1.1; }
+      .plan .price small { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+      .plan ul { list-style: none; padding: 0; margin: 16px 0 0; }
+      .plan li { padding: 7px 0 7px 26px; position: relative; color: var(--ink-2); font-size: 0.96rem; border-top: 1px solid var(--line); }
+      .plan li::before { content: "—"; position: absolute; left: 4px; color: var(--accent); font-weight: 800; }
+      .plan li.no::before { content: "✕"; color: #b3452e; }
+      .plan .plan-cta { margin-top: auto; padding-top: 18px; }
+      .btn-accent { background: var(--accent); color: #fff; width: 100%; }
+      .btn-accent:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-accent { color: #0c130d; } .btn-accent:hover { color: #0c130d; } }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); width: 100%; }
+      .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+      /* ---------- Condo ---------- */
+      .condo {
+        background: var(--surface-2); border-radius: 18px; padding: 28px;
+        display: grid; gap: 20px;
+      }
+      @media (min-width: 820px) { .condo { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+      .condo h2 { margin-bottom: 10px; }
+      .condo p { color: var(--ink-2); margin: 0; }
+      .condo ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .condo li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 16px; font-weight: 600; font-size: 0.97rem;
+      }
+      .condo li span { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.9rem; margin-top: 2px; }
+
+      /* ---------- FAQ ---------- */
+      .faq details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        margin-bottom: 10px; overflow: hidden;
+      }
+      .faq summary {
+        padding: 16px 20px; font-weight: 700; cursor: pointer; list-style: none;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.4rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+      .faq details[open ] summary::after { content: "−"; }
+      .faq details p { margin: 0; padding: 0 20px 18px; color: var(--ink-2); }
+
+      /* ---------- Form ---------- */
+      .lead-box {
+        background: var(--hero-bg); color: var(--hero-ink); border-radius: 20px; padding: 30px;
+      }
+      .lead-box h2 { color: var(--hero-ink); }
+      .lead-box .sub { color: var(--hero-ink-2); }
+      .lead-form { display: grid; gap: 14px; }
+      @media (min-width: 720px) { .lead-form { grid-template-columns: 1fr 1fr; } .lead-form .full { grid-column: 1 / -1; } }
+      .lead-form label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: var(--hero-ink); }
+      .lead-form input, .lead-form select {
+        width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+        border: 1.5px solid var(--hero-line); background: #131c13; color: var(--hero-ink);
+      }
+      .lead-form .btn-wa { width: 100%; font-size: 1.05rem; }
+      .lead-box .alt { margin-top: 16px; font-size: 0.95rem; color: var(--hero-ink-2); }
+      .lead-box .alt a { color: var(--hero-accent); font-weight: 700; }
+
+      @media (max-width: 560px) {
+        .calc { padding: 18px; }
+        .calc table { font-size: 0.88rem; }
+        .calc th, .calc td { padding: 8px 4px; }
+        .calc td.num { white-space: normal; }
+        .calc tr.save td.num { font-size: 0.95rem; }
+        .hero .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .hero .stat { padding: 10px 10px; }
+        .hero .stat .v { font-size: 1.2rem; }
+        .hero .stat .l { font-size: 0.76rem; }
+        .lead-box { padding: 22px 18px; }
+        .condo { padding: 20px; }
+      }
+      footer {
+        margin-top: 60px; padding: 26px 0 10px; border-top: 1px solid var(--line);
+        color: var(--ink-2); font-size: 0.9rem;
+        display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+      }
+      footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand"><span class="bolt">⚡</span> CARGA LIVRE</div>
+        <h1>Plataforma para seu eletroposto cobrar no Pix — <span class="hl">5%</span>, sem implantação e sem mensalidade</h1>
+        <p class="lead">
+          Se você está procurando um app para cobrar recarga de carro elétrico, a conta é simples:
+          operadoras comuns chegam a cobrar ~10% de cada sessão. Na Carga Livre você paga 5%,
+          o motorista paga no Pix ou no cartão, e o dinheiro cai <strong>direto na sua conta</strong> —
+          com o app na sua marca e o painel de sessões na sua mão.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Tenho%20carregador%20de%20carro%20el%C3%A9trico%20e%20quero%20conhecer%20a%20plataforma%20Carga%20Livre%20a%205%25." target="_blank" rel="noopener">Falar no WhatsApp agora</a>
+          <a class="btn btn-ghost" href="https://cargalivre.github.io/" target="_blank" rel="noopener">Ver a demonstração funcionando</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">5%</div><div class="l">por sessão de recarga</div></div>
+          <div class="stat"><div class="v">R$ 0</div><div class="l">de implantação para começar</div></div>
+          <div class="stat"><div class="v">R$ 0</div><div class="l">de mensalidade, para sempre</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ============ CALCULADORA ============ -->
+      <section id="calculadora">
+        <h2>Quanto você está perdendo para a sua operadora?</h2>
+        <p class="sub">
+          Informe quanto seu ponto fatura por mês em recargas e a porcentagem que sua operadora atual cobra.
+          A calculadora mostra, na hora, quanto ficaria no seu bolso trocando para a Carga Livre.
+        </p>
+        <div class="calc">
+          <div>
+            <div class="field">
+              <label for="fat">Quanto seu ponto fatura por mês em recargas (R$)</label>
+              <input type="number" id="fat" value="39990" min="0" step="100" inputmode="decimal" />
+              <div class="hint">Use o faturamento bruto das sessões, antes de descontar a operadora.</div>
+            </div>
+            <div class="field">
+              <label for="pct">% que sua operadora atual cobra por sessão</label>
+              <div class="pct-row">
+                <input type="range" id="pct" min="5" max="20" step="0.5" value="10" />
+                <span class="pct-big mono" id="pctOut">10%</span>
+              </div>
+              <div class="hint">Operadoras de eletroposto chegam a cobrar ~10% por sessão. Confira a sua no contrato.</div>
+            </div>
+            <p class="fineprint">
+              A economia depende do faturamento que você informar — é uma simulação com os seus números,
+              não uma promessa. A Carga Livre cobra 5% por sessão, mais taxa de ativação de R$ 1,20
+              apenas em sessões abaixo de 25 kWh.
+            </p>
+          </div>
+          <div>
+            <table aria-label="Comparativo de custos">
+              <thead>
+                <tr><th></th><th>Por mês</th><th>Por ano</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Você paga hoje (<span id="pctLabel">10%</span>)</td>
+                  <td class="num" id="hojeMes">R$ 3.999,00</td>
+                  <td class="num" id="hojeAno">R$ 47.988,00</td>
+                </tr>
+                <tr>
+                  <td>Na Carga Livre (5%)</td>
+                  <td class="num" id="clMes">R$ 1.999,50</td>
+                  <td class="num" id="clAno">R$ 23.994,00</td>
+                </tr>
+                <tr class="save">
+                  <td>Sua economia</td>
+                  <td class="num" id="ecoMes">R$ 1.999,50</td>
+                  <td class="num" id="ecoAno">R$ 23.994,00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="save-banner">
+              Com esses números, você economiza <span class="big" id="bannerEco">~R$ 2.000/mês</span> —
+              dinheiro que hoje vai para a operadora e passaria a ficar no seu caixa.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMO FUNCIONA ============ -->
+      <section id="como-funciona">
+        <h2>Como funciona, em 3 passos</h2>
+        <p class="sub">Sem trocar seu equipamento e sem obra. Se o seu carregador fala OCPP, ele já pode entrar na plataforma.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Cadastre seu carregador</h3>
+            <p>Conectamos seu carregador OCPP 1.6J à plataforma e configuramos preço, horários e a sua conta de recebimento. Implantação R$ 0.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Motorista lê o QR e paga no Pix</h3>
+            <p>Cada carregador tem seu QR. O motorista escaneia, paga no Pix ou no cartão pelo app com a sua marca e a recarga começa na hora.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Dinheiro direto na sua conta</h3>
+            <p>O valor cai direto na sua conta, com split automático. Você acompanha todas as sessões, kWh e recebimentos no painel, ao vivo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMPARATIVO ============ -->
+      <section id="comparativo">
+        <h2>Quanto custa um app para eletroposto? Compare sem letra miúda</h2>
+        <p class="sub">Pensando em trocar de operadora de eletroposto? Estas são as três formas de cobrar recarga hoje — escolha a que combina com o seu momento.</p>
+        <div class="compare">
+          <div class="plan">
+            <h3>Operadoras comuns</h3>
+            <div class="price">~10%<small> por sessão</small></div>
+            <ul>
+              <li>Percentual alto sobre cada recarga</li>
+              <li class="no">App com a marca da operadora, não a sua</li>
+              <li class="no">Repasse pode demorar dias</li>
+              <li>Funciona, mas come sua margem todo mês</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <span class="tag">Carga Livre</span>
+            <h3>Plataforma Carga Livre</h3>
+            <div class="price">5%<small> por sessão</small></div>
+            <ul>
+              <li>R$ 0 de implantação</li>
+              <li>R$ 0 de mensalidade</li>
+              <li>App com a sua marca</li>
+              <li>Pix e cartão direto na sua conta</li>
+              <li>Painel com todas as sessões ao vivo</li>
+              <li>Taxa de ativação de R$ 1,20 só em sessões abaixo de 25 kWh</li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-wa" href="#formulario">Quero a Carga Livre a 5%</a>
+            </div>
+          </div>
+          <div class="plan">
+            <h3>App próprio sob encomenda</h3>
+            <div class="price">R$ 14.900<small> + R$ 790/mês</small></div>
+            <ul>
+              <li>Zero % sobre as recargas, para sempre</li>
+              <li>Código e marca 100% seus</li>
+              <li>Para operações grandes que já validaram o volume</li>
+              <li class="no">Investimento inicial maior</li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-outline" href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20app%20pr%C3%B3prio%20sob%20encomenda%20(zero%20%25)%20para%20meu%20eletroposto." target="_blank" rel="noopener">Conversar sobre o app próprio</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONDOMÍNIOS ============ -->
+      <section id="condominios">
+        <div class="condo">
+          <div>
+            <h2>Como cobrar recarga no condomínio sem dor de cabeça</h2>
+            <p>
+              Vaga de recarga compartilhada não precisa virar briga na assembleia nem conta dividida "no olho".
+              Com a Carga Livre, cada morador paga exatamente o que carregou, direto no Pix — e o condomínio
+              não adianta nem subsidia a energia de ninguém.
+            </p>
+          </div>
+          <ul>
+            <li>Cada morador paga o que carregou <span>Sem rateio manual e sem planilha de síndico.</span></li>
+            <li>Relatório por unidade para o síndico <span>Quem carregou, quanto consumiu e quanto pagou, mês a mês.</span></li>
+            <li>Dinheiro direto na conta do condomínio <span>Pix e cartão, com painel de sessões ao vivo.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq">
+        <h2>Perguntas frequentes</h2>
+        <p class="sub">O que donos de eletroposto, síndicos e estacionamentos perguntam antes de começar.</p>
+        <div class="faq">
+          <details>
+            <summary>Preciso trocar meu carregador?</summary>
+            <p>Não. A Carga Livre funciona com o carregador que você já tem, desde que ele seja compatível com o protocolo OCPP 1.6J — o padrão da maioria dos carregadores comerciais. Antes de começar, confirmamos a compatibilidade do seu equipamento sem custo.</p>
+          </details>
+          <details>
+            <summary>Quanto custa para começar?</summary>
+            <p>R$ 0. Não há taxa de implantação nem mensalidade. Você paga apenas 5% sobre cada sessão de recarga realizada, mais a taxa de ativação de R$ 1,20 somente nas sessões abaixo de 25 kWh. Se não houver recarga, não há custo.</p>
+          </details>
+          <details>
+            <summary>Existe fidelidade ou multa para sair?</summary>
+            <p>As condições são apresentadas de forma clara em contrato antes de você começar — nada é cobrado ou assumido antes de você ler e concordar. Sem surpresa depois.</p>
+          </details>
+          <details>
+            <summary>Como o motorista paga? E quando recebo?</summary>
+            <p>O motorista lê o QR do carregador, paga no Pix ou no cartão pelo app com a sua marca e a recarga é liberada. O dinheiro cai direto na sua conta, com split automático — você não depende de repasse mensal da plataforma.</p>
+          </details>
+          <details>
+            <summary>Serve para estacionamento e hotel com poucos carregadores?</summary>
+            <p>Serve. Como não há implantação nem mensalidade, mesmo 1 ou 2 carregadores já fazem sentido: você só paga o percentual quando vende recarga. O modelo foi pensado para redes pequenas e médias, hotéis, shoppings, estacionamentos e condomínios.</p>
+          </details>
+          <details>
+            <summary>E se eu quiser zero % para sempre?</summary>
+            <p>Existe a opção do app próprio sob encomenda: R$ 14.900 + R$ 790/mês, com código e marca seus e nenhum percentual sobre as recargas. Faz sentido para operações com volume alto e validado. Fale no WhatsApp para avaliar qual caminho compensa no seu caso.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ FORMULÁRIO ============ -->
+      <section id="formulario">
+        <div class="lead-box">
+          <h2>Receba a análise do seu ponto, sem custo</h2>
+          <p class="sub">Preencha os 5 campos abaixo. Ao enviar, a conversa abre no seu WhatsApp já com tudo preenchido — é só apertar enviar por lá.</p>
+          <form class="lead-form" id="leadForm">
+            <div>
+              <label for="fNome">Seu nome</label>
+              <input id="fNome" name="nome" type="text" autocomplete="name" required placeholder="Ex.: Carlos Silva" />
+            </div>
+            <div>
+              <label for="fCidade">Cidade / UF</label>
+              <input id="fCidade" name="cidade" type="text" autocomplete="address-level2" required placeholder="Ex.: Fortaleza/CE" />
+            </div>
+            <div>
+              <label for="fQtd">Quantos carregadores você tem?</label>
+              <select id="fQtd" name="carregadores" required>
+                <option value="">Selecione…</option>
+                <option>1</option>
+                <option>2 a 5</option>
+                <option>6 a 20</option>
+                <option>Mais de 20</option>
+                <option>Ainda vou instalar</option>
+              </select>
+            </div>
+            <div>
+              <label for="fPlat">Qual plataforma/operadora usa hoje?</label>
+              <input id="fPlat" name="plataforma" type="text" placeholder="Ex.: nome da operadora atual, ou 'nenhuma'" />
+            </div>
+            <div class="full">
+              <label for="fPaga">Quanto você paga hoje para a operadora? (por mês ou %)</label>
+              <input id="fPaga" name="paga" type="text" placeholder="Ex.: 10% por sessão, ou R$ 2.000/mês" />
+            </div>
+            <div class="full">
+              <button type="submit" class="btn btn-wa">Enviar e falar no WhatsApp</button>
+            </div>
+          </form>
+          <p class="alt">
+            Prefere ir direto? <a href="https://wa.me/5585981938012?text=Ol%C3%A1!%20Tenho%20carregador%20de%20carro%20el%C3%A9trico%20e%20quero%20conhecer%20a%20plataforma%20Carga%20Livre%20a%205%25." target="_blank" rel="noopener">Chamar no WhatsApp sem formulário</a>
+            ou <a href="https://cargalivre.github.io/" target="_blank" rel="noopener">ver a demonstração funcionando</a> antes.
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span><strong>Carga Livre</strong> — plataforma de recarga veicular · Igor Barroso Tavares · Fortaleza/CE</span>
+        <span><a href="https://wa.me/5585981938012" target="_blank" rel="noopener">WhatsApp (85) 98193-8012</a></span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+        var fat = document.getElementById("fat");
+        var pct = document.getElementById("pct");
+        var pctOut = document.getElementById("pctOut");
+        var pctLabel = document.getElementById("pctLabel");
+
+        function fmtPct(v) {
+          return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1).replace(".", ",")) + "%";
+        }
+        function calc() {
+          var f = parseFloat(fat.value) || 0;
+          var p = parseFloat(pct.value) || 0;
+          var hojeMes = f * p / 100;
+          var clMes = f * 0.05;
+          var ecoMes = hojeMes - clMes;
+          if (ecoMes < 0) ecoMes = 0;
+          pctOut.textContent = fmtPct(p);
+          pctLabel.textContent = fmtPct(p);
+          document.getElementById("hojeMes").textContent = brl.format(hojeMes);
+          document.getElementById("hojeAno").textContent = brl.format(hojeMes * 12);
+          document.getElementById("clMes").textContent = brl.format(clMes);
+          document.getElementById("clAno").textContent = brl.format(clMes * 12);
+          document.getElementById("ecoMes").textContent = brl.format(ecoMes);
+          document.getElementById("ecoAno").textContent = brl.format(ecoMes * 12);
+          document.getElementById("bannerEco").textContent =
+            "~" + brl.format(Math.round(ecoMes)) + "/mês";
+        }
+        fat.addEventListener("input", calc);
+        pct.addEventListener("input", calc);
+        calc();
+
+        document.getElementById("leadForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nome = document.getElementById("fNome").value.trim();
+          var cidade = document.getElementById("fCidade").value.trim();
+          var qtd = document.getElementById("fQtd").value;
+          var plat = document.getElementById("fPlat").value.trim();
+          var paga = document.getElementById("fPaga").value.trim();
+          var linhas = [
+            "Olá! Vim pela página da Carga Livre e quero a análise do meu ponto.",
+            "",
+            "Nome: " + nome,
+            "Cidade: " + cidade,
+            "Carregadores: " + qtd
+          ];
+          if (plat) linhas.push("Plataforma atual: " + plat);
+          if (paga) linhas.push("Quanto pago hoje: " + paga);
+          var url = "https://wa.me/5585981938012?text=" + encodeURIComponent(linhas.join("\n"));
+          window.open(url, "_blank", "noopener");
+        });
+      })();
+    </script>
+  </body>
+</html>
