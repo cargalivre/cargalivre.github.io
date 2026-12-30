@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cargalivre.github.io/sitemap.xml
